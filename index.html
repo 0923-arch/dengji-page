@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>忘带厂牌登记</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      background-color: #f4f5f7;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+      color: #333333;
+    }
+
+    .page-shell {
+      width: 100%;
+      max-width: 430px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background-color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 56px 18px 40px;
+    }
+
+    /* 3D 蓝色对勾图标 */
+    .icon-wrap {
+      width: 148px;
+      height: 148px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 34px;
+    }
+
+    .icon-wrap svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      filter: drop-shadow(0 6px 14px rgba(35, 86, 198, 0.16));
+    }
+
+    /* 登记成功标题及角线框 */
+    .status-title {
+      position: relative;
+      display: inline-block;
+      padding: 10px 26px 12px;
+      font-size: 27px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: #204496;
+      line-height: 1.25;
+      margin-bottom: 24px;
+    }
+
+    /* 右上角折线 */
+    .status-title::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 68%;
+      height: 58%;
+      border-top: 1.5px solid #264a9a;
+      border-right: 1.5px solid #264a9a;
+      pointer-events: none;
+    }
+
+    /* 左下角折线 */
+    .status-title::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 72%;
+      height: 22%;
+      border-bottom: 1.5px solid #264a9a;
+      border-left: 1.5px solid #264a9a;
+      pointer-events: none;
+    }
+
+    /* 时间戳 */
+    .timestamp {
+      font-size: 17px;
+      font-weight: 400;
+      color: #777a82;
+      letter-spacing: 0.4px;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 92px;
+    }
+
+    /* 登记记录卡片 */
+    .record-card {
+      width: 100%;
+      background-color: #ffffff;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(20, 45, 100, 0.06);
+      border: 1px solid #f0f2f6;
+    }
+
+    .record-header {
+      background-color: #1652ce;
+      color: #ffffff;
+      text-align: center;
+      font-size: 17px;
+      font-weight: 500;
+      letter-spacing: 0.8px;
+      padding: 14px 16px;
+      line-height: 1.4;
+    }
+
+    .record-list {
+      list-style: none;
+      padding: 22px 28px 28px;
+      background-color: #ffffff;
+    }
+
+    .record-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 15.5px;
+      color: #6b6e76;
+      line-height: 1.6;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .record-item + .record-item {
+      margin-top: 16px;
+    }
+
+    .record-time {
+      white-space: nowrap;
+    }
+
+    .record-location {
+      white-space: nowrap;
+      text-align: left;
+      min-width: 120px;
+    }
+
+    @media (max-width: 430px) {
+      html, body {
+        background-color: #ffffff;
+      }
+      .page-shell {
+        max-width: 100%;
+        padding-top: 52px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-shell">
+    <!-- 顶部 3D 蓝色圆形对勾 -->
+    <div class="icon-wrap" aria-hidden="true">
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <!-- 主球体渐变：左上高光到右下深蓝 -->
+          <radialGradient id="sphereGrad" cx="32%" cy="26%" r="74%" fx="28%" fy="22%">
+            <stop offset="0%" stop-color="#80b6fb" />
+            <stop offset="30%" stop-color="#5893f2" />
+            <stop offset="68%" stop-color="#3a74df" />
+            <stop offset="92%" stop-color="#2454c0" />
+            <stop offset="100%" stop-color="#193e9c" />
+          </radialGradient>
+
+          <!-- 左上柔和内高光 -->
+          <radialGradient id="topHighlight" cx="28%" cy="22%" r="48%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.32" />
+            <stop offset="60%" stop-color="#a8ceff" stop-opacity="0.08" />
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+          </radialGradient>
+
+          <!-- 右下边缘暗部 -->
+          <linearGradient id="rimShade" x1="15%" y1="15%" x2="88%" y2="88%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.18" />
+            <stop offset="55%" stop-color="#3b72dc" stop-opacity="0" />
+            <stop offset="100%" stop-color="#0f2c7a" stop-opacity="0.45" />
+          </linearGradient>
+
+          <!-- 白色对勾主体 3D 渐变 -->
+          <linearGradient id="checkSurface" x1="25%" y1="20%" x2="80%" y2="85%">
+            <stop offset="0%" stop-color="#ffffff" />
+            <stop offset="55%" stop-color="#eff4fc" />
+            <stop offset="100%" stop-color="#cddbf0" />
+          </linearGradient>
+
+          <!-- 白色对勾底面暗边 -->
+          <linearGradient id="checkExtrude" x1="20%" y1="20%" x2="85%" y2="85%">
+            <stop offset="0%" stop-color="#d2e0f5" />
+            <stop offset="100%" stop-color="#96b2df" />
+          </linearGradient>
+
+          <!-- 阴影模糊滤镜 -->
+          <filter id="castShadow" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="6.5" />
+          </filter>
+          <filter id="contactShadow" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="2.5" />
+          </filter>
+          <filter id="ridgeGlow" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="1.4" />
+          </filter>
+
+          <clipPath id="circleClip">
+            <circle cx="100" cy="100" r="88" />
+          </clipPath>
+        </defs>
+
+        <!-- 蓝色立体圆盘 -->
+        <circle cx="100" cy="100" r="88" fill="url(#sphereGrad)" />
+        <circle cx="100" cy="100" r="88" fill="url(#topHighlight)" />
+        <circle cx="100" cy="100" r="88" fill="none" stroke="url(#rimShade)" stroke-width="5" clip-path="url(#circleClip)" />
+
+        <!-- 对勾投射在圆盘上的阴影 -->
+        <g clip-path="url(#circleClip)">
+          <path
+            d="M 59 102 L 85 130 L 143 74"
+            fill="none"
+            stroke="#133387"
+            stroke-width="23"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            opacity="0.42"
+            transform="translate(8, 12)"
+            filter="url(#castShadow)"
+          />
+          <path
+            d="M 59 102 L 85 130 L 143 74"
+            fill="none"
+            stroke="#1840a3"
+            stroke-width="21"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            opacity="0.45"
+            transform="translate(3.5, 5.5)"
+            filter="url(#contactShadow)"
+          />
+        </g>
+
+        <!-- 3D 对勾厚度底边 -->
+        <path
+          d="M 59 102 L 85 130 L 143 74"
+          fill="none"
+          stroke="url(#checkExtrude)"
+          stroke-width="22"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          transform="translate(1.8, 2.8)"
+        />
+
+        <!-- 3D 对勾主体 -->
+        <path
+          d="M 59 102 L 85 130 L 143 74"
+          fill="none"
+          stroke="url(#checkSurface)"
+          stroke-width="21"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+
+        <!-- 对勾顶部柔和高光 -->
+        <path
+          d="M 59 102 L 85 130 L 143 74"
+          fill="none"
+          stroke="#ffffff"
+          stroke-width="9"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          opacity="0.85"
+          transform="translate(-1.8, -2.2)"
+          filter="url(#ridgeGlow)"
+        />
+      </svg>
+    </div>
+
+    <!-- 状态标题 -->
+    <h1 class="status-title">登记成功</h1>
+
+    <!-- 登记时间（实时变动） -->
+    <p class="timestamp" id="live-timestamp">2026年12月30日 09:21:18</p>
+
+    <!-- 本月登记记录卡片 -->
+    <section class="record-card" aria-label="本月登记记录">
+      <header class="record-header">您本月已登记1次</header>
+      <ul class="record-list">
+        <li class="record-item">
+          <span class="record-time" id="record-time-1">12月30日 09:21</span>
+          <span class="record-location">南2门（生活区）</span>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <script>
+    const timestampEl = document.getElementById('live-timestamp');
+    const recordTime1El = document.getElementById('record-time-1');
+
+    function pad(num) {
+      return String(num).padStart(2, '0');
+    }
+
+    function formatShortTime(date) {
+      const month = pad(date.getMonth() + 1);
+      const day = pad(date.getDate());
+      const hours = pad(date.getHours());
+      const minutes = pad(date.getMinutes());
+      return `${month}月${day}日 ${hours}:${minutes}`;
+    }
+
+    // 打开页面时记录当前时间并填充下方记录列表
+    function initRecordTimes() {
+      const openTime = new Date();
+      recordTime1El.textContent = formatShortTime(openTime);
+    }
+
+    function updateTimestamp() {
+      const now = new Date();
+      const year = now.getFullYear();
+      const month = pad(now.getMonth() + 1);
+      const day = pad(now.getDate());
+      const hours = pad(now.getHours());
+      const minutes = pad(now.getMinutes());
+      const seconds = pad(now.getSeconds());
+
+      timestampEl.textContent = `${year}年${month}月${day}日 ${hours}:${minutes}:${seconds}`;
+    }
+
+    initRecordTimes();
+    updateTimestamp();
+    setInterval(updateTimestamp, 1000);
+  </script>
+</body>
+</html>
