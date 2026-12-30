@@ -49,67 +49,98 @@
       filter: drop-shadow(0 6px 14px rgba(35, 86, 198, 0.16));
     }
 
-    /* 登记成功标题及角线框 */
+    /* 登记成功标题及逆时针流光动态线框 */
     .status-title {
       position: relative;
       display: inline-block;
-      padding: 10px 26px 12px;
-      font-size: 27px;
+      padding: 8px 24px 10px;
+      font-size: 26px;
       font-weight: 700;
       letter-spacing: 2px;
-      color: #204496;
+      color: #2546b8;
       line-height: 1.25;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
-    /* 右上角折线 */
-    .status-title::before {
+    .status-title::before,
+    .status-title::after {
       content: "";
       position: absolute;
       top: 0;
       right: 0;
-      width: 68%;
-      height: 58%;
-      border-top: 1.5px solid #264a9a;
-      border-right: 1.5px solid #264a9a;
-      pointer-events: none;
-    }
-
-    /* 左下角折线 */
-    .status-title::after {
-      content: "";
-      position: absolute;
       bottom: 0;
       left: 0;
-      width: 72%;
-      height: 22%;
-      border-bottom: 1.5px solid #264a9a;
-      border-left: 1.5px solid #264a9a;
+      border: 1.5px solid #284bc2;
       pointer-events: none;
+      -webkit-animation: borderChase 3s linear infinite;
+      animation: borderChase 3s linear infinite;
+    }
+
+    .status-title::after {
+      -webkit-animation-delay: -1.5s;
+      animation-delay: -1.5s;
+    }
+
+    @-webkit-keyframes borderChase {
+      0%, 100% {
+        -webkit-clip-path: inset(0 0 95% 0);
+        clip-path: inset(0 0 95% 0);
+      }
+      25% {
+        -webkit-clip-path: inset(0 98.5% 0 0);
+        clip-path: inset(0 98.5% 0 0);
+      }
+      50% {
+        -webkit-clip-path: inset(95% 0 0 0);
+        clip-path: inset(95% 0 0 0);
+      }
+      75% {
+        -webkit-clip-path: inset(0 0 0 98.5%);
+        clip-path: inset(0 0 0 98.5%);
+      }
+    }
+
+    @keyframes borderChase {
+      0%, 100% {
+        -webkit-clip-path: inset(0 0 95% 0);
+        clip-path: inset(0 0 95% 0);
+      }
+      25% {
+        -webkit-clip-path: inset(0 98.5% 0 0);
+        clip-path: inset(0 98.5% 0 0);
+      }
+      50% {
+        -webkit-clip-path: inset(95% 0 0 0);
+        clip-path: inset(95% 0 0 0);
+      }
+      75% {
+        -webkit-clip-path: inset(0 0 0 98.5%);
+        clip-path: inset(0 0 0 98.5%);
+      }
     }
 
     /* 时间戳 */
     .timestamp {
       font-size: 17px;
       font-weight: 400;
-      color: #777a82;
+      color: #848790;
       letter-spacing: 0.4px;
       font-variant-numeric: tabular-nums;
-      margin-bottom: 92px;
+      margin-bottom: 104px;
     }
 
     /* 登记记录卡片 */
     .record-card {
       width: 100%;
-      background-color: #ffffff;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
       border-radius: 14px;
       overflow: hidden;
-      box-shadow: 0 4px 20px rgba(20, 45, 100, 0.06);
-      border: 1px solid #f0f2f6;
     }
 
     .record-header {
-      background-color: #1652ce;
+      background-color: #2155d9;
       color: #ffffff;
       text-align: center;
       font-size: 17px;
@@ -121,8 +152,10 @@
 
     .record-list {
       list-style: none;
-      padding: 22px 28px 28px;
-      background-color: #ffffff;
+      flex: 1;
+      min-height: 220px;
+      padding: 20px 28px 28px;
+      background-color: #f6f7f9;
     }
 
     .record-item {
@@ -130,7 +163,7 @@
       align-items: center;
       justify-content: space-between;
       font-size: 15.5px;
-      color: #6b6e76;
+      color: #868992;
       line-height: 1.6;
       font-variant-numeric: tabular-nums;
     }
