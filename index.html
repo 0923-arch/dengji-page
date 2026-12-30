@@ -29,17 +29,17 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 56px 18px 40px;
+      padding: 44px 12px 36px;
     }
 
-    /* 3D 蓝色对勾图标 */
+    /* 3D 蓝色对勾图标（容器 164px 使内部可见蓝圆直径精准对应原图 140px） */
     .icon-wrap {
-      width: 148px;
-      height: 148px;
+      width: 164px;
+      height: 164px;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 34px;
+      margin-bottom: 18px;
     }
 
     .icon-wrap img {
@@ -51,17 +51,17 @@
       -webkit-user-drag: none;
     }
 
-    /* 登记成功标题及逆时针流光动态线框 */
+    /* 登记成功标题及逆时针流光动态线框（精准 165x48px 比例） */
     .status-title {
       position: relative;
       display: inline-block;
-      padding: 8px 24px 10px;
-      font-size: 26px;
-      font-weight: 700;
-      letter-spacing: 2px;
-      color: #2546b8;
-      line-height: 1.25;
-      margin-bottom: 22px;
+      padding: 9px 27px 10px;
+      font-size: 27.5px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      color: #2c47c4;
+      line-height: 1.08;
+      margin-bottom: 30px;
     }
 
     .status-title::before,
@@ -72,7 +72,7 @@
       right: 0;
       bottom: 0;
       left: 0;
-      border: 1.5px solid #284bc2;
+      border: 1.5px solid #324fc8;
       pointer-events: none;
       -webkit-animation: borderChase 3s linear infinite;
       animation: borderChase 3s linear infinite;
@@ -123,12 +123,13 @@
 
     /* 时间戳 */
     .timestamp {
-      font-size: 17px;
+      font-size: 18px;
       font-weight: 400;
-      color: #848790;
-      letter-spacing: 0.4px;
+      color: #90939b;
+      letter-spacing: 0.2px;
+      line-height: 1.3;
       font-variant-numeric: tabular-nums;
-      margin-bottom: 104px;
+      margin-bottom: 108px;
     }
 
     /* 登记记录卡片 */
@@ -137,51 +138,56 @@
       flex: 1;
       display: flex;
       flex-direction: column;
-      border-radius: 14px;
+      border-radius: 15px;
       overflow: hidden;
     }
 
     .record-header {
-      background-color: #2155d9;
+      height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(90deg, #4b83f8 0%, #164fe8 100%);
       color: #ffffff;
       text-align: center;
-      font-size: 17px;
+      font-size: 18px;
       font-weight: 500;
-      letter-spacing: 0.8px;
-      padding: 14px 16px;
-      line-height: 1.4;
+      letter-spacing: 0;
+      padding: 0 16px;
+      line-height: 1;
     }
 
     .record-list {
       list-style: none;
       flex: 1;
       min-height: 220px;
-      padding: 20px 28px 28px;
+      padding: 18px 16px 28px 33px;
       background-color: #f6f7f9;
     }
 
     .record-item {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      font-size: 15.5px;
-      color: #868992;
-      line-height: 1.6;
+      font-size: 16.5px;
+      font-weight: 400;
+      color: #9094a0;
+      line-height: 1.45;
       font-variant-numeric: tabular-nums;
     }
 
     .record-item + .record-item {
-      margin-top: 16px;
+      margin-top: 15px;
     }
 
     .record-time {
+      flex: 0 0 54.5%;
       white-space: nowrap;
     }
 
     .record-location {
+      flex: 1;
       white-space: nowrap;
       text-align: left;
-      min-width: 120px;
     }
 
     @media (max-width: 430px) {
@@ -190,7 +196,7 @@
       }
       .page-shell {
         max-width: 100%;
-        padding-top: 52px;
+        padding-top: 44px;
       }
     }
   </style>
